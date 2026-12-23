@@ -1,0 +1,26 @@
+name: Release KOReader Plugin
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package bionicreader.koplugin.zip
+        run: |
+          zip -r bionicreader.koplugin.zip bionicreader.koplugin -x "*.DS_Store"
+
+      - name: Create GitHub Release and attach archive
+        uses: softprops/action-gh-release@v2
+        with:
+          files: bionicreader.koplugin.zip
+          generate_release_notes: true
