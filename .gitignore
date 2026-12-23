@@ -1,0 +1,21 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Build & temporary archives
+*.zip
+*.tgz
+*.tar.gz
+tmp/
+dist/
+build/
+
+# KOReader runtime / cache artifacts
+*.sdr/
+*_bionic.epub
+bionicreader.lua
